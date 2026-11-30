@@ -187,7 +187,7 @@ export function OccupationSelectScreen({
                 className="group relative flex flex-row sm:flex-col overflow-hidden bg-[#14161A] border border-[#2D3139] hover:border-[#B2A999] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B2A999] transition-colors duration-150 text-left cursor-pointer"
               >
                 {/* Full-Body Portrait Stage — explicit safe height/width so sprite is never clipped */}
-                <div className="relative w-[132px] h-[184px] shrink-0 sm:w-full sm:h-[clamp(220px,38dvh,330px)] overflow-hidden border-r sm:border-r-0 sm:border-b border-[#272A31]">
+                <div className="relative w-[132px] h-[184px] shrink-0 sm:w-full sm:h-[clamp(220px,38vh,330px)] overflow-hidden border-r sm:border-r-0 sm:border-b border-[#272A31]">
                   <div className="absolute inset-0 z-0">
                     <ResilientBackground
                       src={occ.startBackground}
@@ -247,7 +247,7 @@ export function OccupationSelectScreen({
           onClick={() => setInspectedOcc(null)}
         >
           <div
-            className="w-full max-w-3xl max-h-[88dvh] bg-[#15171A] border border-[#3B404A] flex flex-col overflow-hidden shadow-2xl"
+            className="w-full max-w-3xl max-h-modal-safe bg-[#15171A] border border-[#3B404A] flex flex-col overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Visual Character Header */}

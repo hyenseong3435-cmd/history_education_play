@@ -18,7 +18,7 @@
     ],
     "startLocationId": "loc_farmland",
     "startBackground": "/assets/aistudio/Pixel_art_rice_paddies_landscape_005bd82c_d8816a80.jpg",
-    "portraitSprite": "/assets/aistudio/Korean_farmer_pixel_art_sprite_1ac6b1e0_e1e87f41.jpg",
+    "portraitSprite": "/assets/sprites/Korean_farmer_pixel_art_sprite_1ac6b1e0_e1e87f41.png",
     "initialVariables": {
       "livelihood": 9,
       "cooperation": 9,
@@ -80,7 +80,7 @@
     ],
     "startLocationId": "loc_township_office",
     "startBackground": "/assets/aistudio/Colonial_era_township_office_pix__6a042e14_8e0cf2e5.jpg",
-    "portraitSprite": "/assets/aistudio/Young_man_carrying_document_folder_67f4d3c7_370f7e5d.png",
+    "portraitSprite": "/assets/sprites/Young_man_carrying_document_folder_67f4d3c7_370f7e5d.png",
     "initialVariables": {
       "livelihood": 10,
       "cooperation": 10,
@@ -141,7 +141,7 @@
     ],
     "startLocationId": "loc_police_substation",
     "startBackground": "/assets/aistudio/Colonial_police_substation_pixel__57c882b7_e06b590d.jpg",
-    "portraitSprite": "/assets/aistudio/Korean_police_assistant_pixel_sp__43efdc41_22c3570f.jpg",
+    "portraitSprite": "/assets/sprites/Korean_police_assistant_pixel_sp__43efdc41_22c3570f.png",
     "initialVariables": {
       "livelihood": 10,
       "cooperation": 10,

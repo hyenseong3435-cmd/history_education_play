@@ -92,7 +92,7 @@ export function HistoricalTimelineModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl max-h-[90dvh] bg-[#14161A] border border-[#343841] flex flex-col overflow-hidden shadow-2xl text-[#E6E3DC]"
+        className="w-full max-w-5xl max-h-modal-safe bg-[#14161A] border border-[#343841] flex flex-col overflow-hidden shadow-2xl text-[#E6E3DC]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

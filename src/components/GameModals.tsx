@@ -113,7 +113,7 @@ export function GameModals({
       <div
         className={`w-full ${
           isWideArchiveModal ? 'max-w-6xl' : 'max-w-4xl'
-        } max-h-[90dvh] bg-[#15171A] border border-[#343841] flex flex-col overflow-hidden shadow-2xl`}
+        } max-h-modal-safe bg-[#15171A] border border-[#343841] flex flex-col overflow-hidden shadow-2xl`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}

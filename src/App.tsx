@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { CHAPTERS, ENDINGS, EVENTS_BY_ID } from './data';
+import {
+  CHAPTERS,
+  CHARACTERS_BY_ID,
+  ENDINGS,
+  EVENTS_BY_ID,
+  LOCATIONS,
+  OCCUPATIONS,
+} from './data';
 import {
   advanceToNextChapter,
   appendPlaythroughRecord,
@@ -44,17 +51,29 @@ import { VisualNovelStage } from './components/VisualNovelStage';
 
 const RATIO_CYCLE: DisplayRatioMode[] = ['auto', '16:9', '4:3', 'portrait'];
 
+const preloadedImageUrls = new Set<string>();
+
+function preloadImages(urls: string[]) {
+  for (const url of urls) {
+    if (!url || preloadedImageUrls.has(url)) continue;
+    preloadedImageUrls.add(url);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+  }
+}
+
 function getDisplayFrameStyle(ratio: DisplayRatioMode): CSSProperties | undefined {
   if (ratio === '16:9') {
     return {
-      width: 'min(100vw, calc(100dvh * 16 / 9))',
-      height: 'min(100dvh, max(min(560px, 100dvh), calc(100vw * 9 / 16)))',
+      width: 'min(100vw, calc(100vh * 16 / 9))',
+      height: 'min(100vh, max(min(560px, 100vh), calc(100vw * 9 / 16)))',
     };
   }
   if (ratio === '4:3') {
     return {
-      width: 'min(100vw, calc(100dvh * 4 / 3))',
-      height: 'min(100dvh, max(min(560px, 100dvh), calc(100vw * 3 / 4)))',
+      width: 'min(100vw, calc(100vh * 4 / 3))',
+      height: 'min(100vh, max(min(560px, 100vh), calc(100vw * 3 / 4)))',
     };
   }
   return undefined;
@@ -105,6 +124,48 @@ export default function App() {
       setAutoSave(loadAutoSave());
     }
   }, [state]);
+
+  // Preload core screen backgrounds & protagonist sprites on startup
+  useEffect(() => {
+    const coreUrls: string[] = [
+      '/assets/aistudio/Historical_Seoul_commercial_stre__6a771eda_bbc4579d.jpg',
+      '/assets/aistudio/Retro_pixel_art_village_scene_9b628550_aea43340.jpg',
+    ];
+    for (const occ of OCCUPATIONS) {
+      coreUrls.push(occ.startBackground, occ.portraitSprite);
+    }
+    preloadImages(coreUrls);
+  }, []);
+
+  // Preload current chapter's backgrounds & character sprites when entering or advancing chapters
+  useEffect(() => {
+    if (!state.occupation) return;
+    const urls: string[] = [];
+    for (const loc of LOCATIONS) {
+      if (loc.background) urls.push(loc.background);
+    }
+    const occPrefix =
+      state.occupation === 'police_assistant'
+        ? 'police_'
+        : `${state.occupation}_`;
+    const chapterTag = `ch${state.chapter}_`;
+    const occNodes = Object.values(EVENTS_BY_ID).filter(
+      (n) => n.id.startsWith(occPrefix) && n.id.includes(chapterTag)
+    );
+    for (const n of occNodes) {
+      if (n.background) urls.push(n.background);
+      if (n.characters) {
+        for (const sc of n.characters) {
+          const ch = CHARACTERS_BY_ID[sc.characterId];
+          if (!ch) continue;
+          const expr = sc.expression ?? ch.defaultExpression;
+          const sprite = ch.expressions[expr] ?? ch.expressions[ch.defaultExpression];
+          if (sprite) urls.push(sprite);
+        }
+      }
+    }
+    preloadImages(urls);
+  }, [state.occupation, state.chapter]);
 
   const unreadSourceCount = useMemo(() => {
     return state.unlockedSources.filter(
@@ -394,7 +455,7 @@ export default function App() {
   const frameStyle = getDisplayFrameStyle(settings.displayRatio);
 
   return (
-    <div className="h-[100dvh] w-full overflow-hidden bg-[#08090B] flex items-center justify-center">
+    <div className="h-viewport-safe w-full overflow-hidden bg-[#08090B] flex items-center justify-center">
       <div
         style={frameStyle}
         className={`relative flex flex-col overflow-hidden bg-[#0E0F11] text-[#E6E3DC] ${

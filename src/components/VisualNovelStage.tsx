@@ -155,7 +155,7 @@ export function VisualNovelStage({
       return (
         <div
           key={`${sc.characterId}-${sc.position}-${index}`}
-          className={`absolute bottom-0 ${posClass} h-full flex items-end transition-all duration-200 ${
+          className={`absolute inset-y-0 bottom-0 ${posClass} flex items-end justify-center transition-all duration-200 ${
             isSpeaking
               ? 'opacity-100 scale-100 z-20'
               : 'opacity-65 scale-[0.95] brightness-70 z-10'
@@ -235,7 +235,7 @@ export function VisualNovelStage({
         <div
           className={
             layout === 'desktop'
-              ? 'grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-2.5 max-h-[46dvh] overflow-y-auto overflow-x-hidden overscroll-contain pr-0.5'
+              ? 'grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-2.5 max-h-choices-safe overflow-y-auto overflow-x-hidden overscroll-contain pr-0.5'
               : 'flex flex-wrap items-stretch gap-2 w-full max-w-full'
           }
         >
@@ -439,7 +439,7 @@ export function VisualNovelStage({
 
           {renderTopBadges()}
 
-          <div className="relative z-10 flex-1 min-h-0 w-full max-w-3xl mx-auto px-3 pointer-events-none">
+          <div className="relative z-10 flex-1 min-h-[60px] w-full max-w-3xl mx-auto px-3 pointer-events-none">
             {renderSprites(
               showChoices
                 ? 'h-[94%] max-h-[96px] w-auto max-w-[28vw]'

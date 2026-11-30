@@ -756,7 +756,7 @@ export function SourceArchivePanel({
           onClick={() => setZoomedImage(null)}
         >
           <div
-            className="max-w-4xl max-h-[90dvh] flex flex-col gap-3 items-center"
+            className="max-w-4xl max-h-modal-safe flex flex-col gap-3 items-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-full flex justify-end">
@@ -772,7 +772,7 @@ export function SourceArchivePanel({
             <img
               src={zoomedImage.url}
               alt={zoomedImage.caption}
-              className="max-h-[75dvh] w-auto object-contain border border-[#515763] bg-[#0E0F11]"
+              className="max-h-[75vh] w-auto object-contain border border-[#515763] bg-[#0E0F11]"
             />
             <p className="text-xs sm:text-sm text-[#E6E3DC] text-center max-w-2xl break-keep">
               {zoomedImage.caption}

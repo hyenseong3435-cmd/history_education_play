@@ -1321,7 +1321,7 @@
   {
     "id": "exp_farmer_c3_meeting",
     "locationId": "loc_meeting_room",
-    "background": "/assets/aistudio/Pixel_art_village_meeting_room_871c99cc_650f5534.png",
+    "background": "/assets/aistudio/Pixel_art_village_meeting_room_871c99cc_650f5534.jpg",
     "characters": [
       {
         "characterId": "char_student",
