@@ -10,7 +10,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { ENDINGS, OCCUPATIONS_BY_ID } from '../data';
+import { ACTIVE_ENDINGS, ENDINGS, OCCUPATIONS_BY_ID } from '../data';
 import { loadReflectionMemo } from '../engine/gameEngine';
 import type {
   GameSettings,
@@ -98,7 +98,10 @@ export function GameModals({
     window.setTimeout(() => setSaveToast(null), 2200);
   };
 
-  const uniqueEndedIds = new Set(records.map((r) => r.endingId));
+  const activeEndingIdSet = new Set(ACTIVE_ENDINGS.map((e) => e.id));
+  const uniqueEndedIds = new Set(
+    records.map((r) => r.endingId).filter((id) => activeEndingIdSet.has(id))
+  );
   const isWideArchiveModal =
     activeModal === 'sources' || activeModal === 'credits';
 
@@ -442,7 +445,7 @@ export function GameModals({
                   게임을 마친 회차의 결말과 당시 선택한 선택지, 역사 성찰 질문 및 나의 성찰 메모가 저장됩니다.
                 </p>
                 <span className="font-data text-xs text-[#B2A999]">
-                  수집한 엔딩 {uniqueEndedIds.size} / {ENDINGS.length}
+                  수집한 엔딩 {uniqueEndedIds.size} / {ACTIVE_ENDINGS.length}
                 </span>
               </div>
 

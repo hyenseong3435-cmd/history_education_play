@@ -27,6 +27,7 @@ export const LOCATIONS: LocationData[] = locationsRaw as unknown as LocationData
 export const CHAPTERS: ChapterData[] = chaptersRaw as unknown as ChapterData[];
 export const SOURCES: HistoricalSource[] = sourcesRaw as unknown as HistoricalSource[];
 export const ENDINGS: EndingData[] = endingsRaw as unknown as EndingData[];
+export const ACTIVE_ENDINGS: EndingData[] = ENDINGS.filter((e) => !e.archived);
 export const TIMELINE_DATA: TimelineDataset = timelineRaw as unknown as TimelineDataset;
 
 export const ALL_EVENTS: DialogueNode[] = [

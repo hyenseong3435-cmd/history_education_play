@@ -222,6 +222,7 @@ export interface EndingData {
   id: string;
   scope: 'occupation' | 'common';
   occupation?: OccupationId;
+  archived?: boolean;
   priority: number;
   condition: ConditionRule;
   title: string;

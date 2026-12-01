@@ -460,17 +460,44 @@ export function advanceToNextChapter(state: GameState): {
   return { nextState, newlyTriggered: toTrigger };
 }
 
+const COMMON_ENDING_ORDER = [
+  'ending_common_burden',
+  'ending_common_gray_zone',
+  'ending_common_quiet_endurance',
+] as const;
+
 export function resolveEnding(state: GameState): EndingData {
-  const sorted = [...ENDINGS].sort((a, b) => b.priority - a.priority);
-  for (const ending of sorted) {
-    if (ending.occupation && ending.occupation !== state.occupation) {
-      continue;
-    }
+  // 1. 직업별 특수 엔딩을 가장 먼저 판정 (아카이브된 구 직업별 기본 엔딩 제외)
+  const occupationSpecialEndings = ENDINGS.filter(
+    (ending) =>
+      !ending.archived &&
+      ending.scope === 'occupation' &&
+      ending.occupation === state.occupation
+  ).sort((a, b) => b.priority - a.priority);
+
+  for (const ending of occupationSpecialEndings) {
     if (evaluateCondition(ending.condition, state)) {
       return ending;
     }
   }
-  return ENDINGS[ENDINGS.length - 1];
+
+  // 2. 직업별 특수 엔딩에 해당하지 않는 경우 공통 엔딩을 명시적 순서로 판정
+  //    공통 2 (공동체 부담 >= 13) -> 공통 1 (생계 >= 7, 협력 6~12, 부담 <= 12) -> 공통 3 (최종 기본)
+  for (const commonId of COMMON_ENDING_ORDER) {
+    const commonEnding = ENDINGS.find(
+      (ending) => !ending.archived && ending.id === commonId
+    );
+    if (commonEnding && evaluateCondition(commonEnding.condition, state)) {
+      return commonEnding;
+    }
+  }
+
+  // 안전 폴백: 공통 엔딩 3 또는 마지막 활성 공통 엔딩
+  return (
+    ENDINGS.find((e) => e.id === 'ending_common_quiet_endurance') ??
+    ENDINGS.filter((e) => !e.archived && e.scope === 'common').slice(-1)[0] ??
+    ENDINGS[ENDINGS.length - 1]
+  );
 }
 
 export function getLocationVisitForState(

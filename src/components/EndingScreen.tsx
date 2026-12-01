@@ -114,15 +114,24 @@ export function EndingScreen({
         {activeTab === 'summary' && (
           <div className="space-y-4">
             {ending.narrationLines && ending.narrationLines.length > 0 && (
-              <blockquote className="p-4 sm:p-5 bg-[#131519] border border-[#2C3038] space-y-1.5">
-                {ending.narrationLines.map((line, idx) => (
-                  <p
-                    key={idx}
-                    className="font-editorial text-xs sm:text-sm text-[#ECE9E2] leading-[1.82] break-keep"
-                  >
-                    {line}
-                  </p>
-                ))}
+              <blockquote className="p-4 sm:p-5 bg-[#131519] border border-[#2C3038] space-y-2">
+                {ending.narrationLines.map((line, idx) => {
+                  const isFinalCommonLine =
+                    ending.scope === 'common' &&
+                    idx === ending.narrationLines!.length - 1;
+                  return (
+                    <p
+                      key={idx}
+                      className={`font-editorial leading-[1.85] break-keep ${
+                        isFinalCommonLine
+                          ? 'pt-2.5 mt-2 border-t border-[#2A2E35] text-sm sm:text-base font-semibold text-[#F4F1EB]'
+                          : 'text-xs sm:text-sm text-[#ECE9E2]'
+                      }`}
+                    >
+                      {line}
+                    </p>
+                  );
+                })}
               </blockquote>
             )}
 
